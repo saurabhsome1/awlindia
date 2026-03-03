@@ -1,0 +1,8 @@
+Dear Hiring Manager,
+
+I hope you are doing well. My name is Vikas Kumar, and I am writing to express my keen interest in the React Developer position at your esteemed organization. With hands-on experience in building responsive and efficient web applications using React.js and modern frontend technologies, I am confident in contributing to your team’s success. Please find my resume attached for your review.
+
+Thank you for your time and consideration.
+
+Warm regards,
+Vikas Kumar

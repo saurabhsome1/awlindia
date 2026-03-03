@@ -1,0 +1,78 @@
+<%- include('../../common/header') %> 
+<%- include('../../common/side-bar') %>
+
+<main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
+    <%- include('../../common/navbar') %>
+    <div class="container-fluid py-4">
+      <div class="row">
+        <div class="col-xl-3 col-sm-3 mb-xl-0 mb-4">
+        </div>
+
+        <div class="col-xl-6 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
+                <div class="bg-gradient-primary shadow-primary border-radius-lg pt-4 pb-3">
+                  <h6 class="text-white text-capitalize ps-3">Edit User</h6>
+                </div>
+              </div>
+            <div class="card-body px-3 pb-2">
+              <form role="form" action="/role/update/<%= role.id %>" method="post">
+                <div class="input-group input-group-outline mb-3">
+                  <!-- <label class="form-label">Select Role</label> -->
+                  
+                </div>
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <div class="input-group input-group-outline mb-3 is-filled">
+                    <label class="form-label">Role Name</label>
+                    <input type="text" class="form-control" name="name" value="<%= role.name %>" required>
+                  </div>
+
+                  <div class="input-group input-group-outline mb-3 is-filled">
+                    <label class="form-label">Role Type</label>
+                    <select name="role_type" class="label ui selection fluid dropdown">
+                      <option value="SA" <% if(role.role_type == 'SA'){ %>selected<%}%> >SA</option>
+                      <option value="FA" <% if(role.role_type == 'FA'){ %>selected<%}%> >FA</option>
+                      <option value="USER" <% if(role.role_type == 'USER'){ %>selected<%}%>>USER</option>
+                    </select>
+                  </div>
+
+                  <div class="input-group input-group-outline mb-3 is-filled">
+                    <label class="form-label">Role Functional Area</label>
+                    <select name="role_functional_area" class="label ui selection fluid dropdown">
+                      <option value="HR" <% if(role.role_functional_area == 'HR'){ %>selected<%}%>>HR</option>
+                      <option value="ADMIN" <% if(role.role_functional_area == 'ADMIN'){ %>selected<%}%>>ADMIN</option>
+                      <option value="ACCOUNTS" <% if(role.role_functional_area == 'ACCOUNTS'){ %>selected<%}%>>ACCOUNTS</option>
+                    </select>
+                  </div>
+
+                  <div class="ui form">
+                    <div class="inline field">
+                      <label>Select Topics</label>
+                      <select name="permissions" multiple="multiple" class="label ui selection fluid dropdown">
+                        <% if(role.permission_id){%>
+                          <% var rolePermissionArr = role.permission_id.split(','); 
+                            console.log('aaaarrr: '+rolePermissionArr)
+                          %>
+                        <%} else{%>
+                            var rolePermissionArr = [];
+                        <%}%>
+                        <% permissions.forEach((element,key) => { %>
+                          <option value="<%=element._id%>" <% if(rolePermissionArr && rolePermissionArr.includes(element._id.toString())){%>selected<%}%> ><%=element.name%></option>
+                        <%})%>
+                        
+                      </select>
+                    </div>
+                  </div>
+
+
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-lg bg-gradient-primary btn-lg mt-4 mb-0">Update</button>
+                  </div>
+              </form>
+        </div>
+    </div>
+    </div>
+    </div>
+</div>
+</main>
+<%- include('../../common/footer') %> 

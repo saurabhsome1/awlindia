@@ -1,0 +1,120 @@
+<%- include('../../common/header') %> 
+<%- include('../../common/side-bar') %>
+
+<main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
+    <%- include('../../common/navbar') %>
+    <div class="container-fluid py-4">
+      <div class="row">
+        <div class="col-xl-3 col-sm-3 mb-xl-0 mb-4">
+        </div>
+        <div class="col-xl-6 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <div class="card-header p-0 position-relative mt-n4 mx-3 z-index-2">
+                <div class="bg-gradient-primary shadow-primary border-radius-lg pt-4 pb-3">
+                  <h6 class="text-white text-capitalize ps-3">Add New Role</h6>
+                </div>
+              </div>
+            <div class="card-body px-3 pb-2">
+                <form role="form" action="/role/store" method="post" >
+                    <div class="input-group input-group-outline mb-3">
+                      <label class="form-label">Name</label>
+                      <input type="text" class="form-control" name="name" required>
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    </div>
+
+                    <div class="input-group input-group-outline mb-3">
+                      <label class="form-label">Role Type</label>
+                      <select name="role_type" class="label ui selection fluid dropdown">
+                        <option value="SA">SA</option>
+                        <option value="FA">FA</option>
+                        <option value="USER">USER</option>
+                      </select>
+                    </div>
+
+                    <div class="input-group input-group-outline mb-3">
+                      <label class="form-label">Role Functional Area</label>
+                      <select name="role_functional_area" class="label ui selection fluid dropdown">
+                        <option value="HR">HR</option>
+                        <option value="ADMIN">ADMIN</option>
+                        <option value="ACCOUNTS">ACCOUNTS</option>
+                      </select>
+                    </div>
+
+                    <div class="ui form">
+                      <div class="inline field">
+                        <label>Select Permissions</label>
+                        <select name="permissions" multiple="multiple" class="label ui selection fluid dropdown">
+                          <% permissions.forEach((element,key) => { %>
+                          <option value="<%=element._id%>"><%=element.name%></option>
+                          <%})%>
+                        </select>
+                      </div>
+                    </div>
+                    
+
+
+                    <div class="text-center">
+                      <button type="submit" class="btn btn-lg bg-gradient-primary btn-lg mt-4 mb-0">Submit</button>
+                    </div>
+                  </form>
+         </div>
+        </div>
+        </div>
+        </div>
+    </div>
+</main>
+<style>
+
+
+
+.ui.dropdown {
+  max-width: 800px;
+}
+
+@media only screen and (max-width: 767px) {
+  .ui.selection.dropdown .menu {
+    /*      max-height: 8.01428571rem; /* + 1.335714285 to 9.349999995rem */
+    /*      max-height: 9.349999995rem; /* Adds a half */
+    max-height: 16.02857142rem; /* Double size */
+  }
+}
+@media only screen and (min-width: 768px) {
+  .ui.selection.dropdown .menu {
+    /*         max-height: 10.68571429rem; /* + 1.3357142863 to 12.0214285763rem */
+    max-height: 12.0214285763rem;
+  }
+}
+@media only screen and (min-width: 992px) {
+  .ui.selection.dropdown .menu {
+    max-height: 16.02857143rem; /* + 1.3357142858 to 17.3642857158rem */
+  }
+}
+@media only screen and (min-width: 1920px) {
+  .ui.selection.dropdown .menu {
+    max-height: 21.37142857rem; /* + 1.3357142856 to 22.7071428556rem */
+  }
+}
+
+</style>
+
+<%- include('../../common/footer') %> 
+<script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.2.13/dist/semantic.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.2.13/dist/semantic.min.css">
+<script>
+
+$('.label.ui.dropdown')
+  .dropdown();
+
+$('.no.label.ui.dropdown')
+  .dropdown({
+  useLabels: false
+});
+
+$('.ui.button').on('click', function () {
+  $('.ui.dropdown')
+    .dropdown('restore defaults')
+})
+
+
+</script>
